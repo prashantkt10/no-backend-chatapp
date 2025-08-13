@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>P2P Chat (No Backend)</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <span class="logo" aria-hidden="true">💬</span>
+            <h1>P2P Chat</h1>
+        </div>
+        <div class="status">
+            <span id="connectionStatus" class="badge">Disconnected</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="panel" aria-labelledby="setupTitle">
+            <h2 id="setupTitle" class="sr-only">Connection setup</h2>
+
+            <div class="card" id="setupCard">
+                <h3>Setup</h3>
+                <div class="actions">
+                    <button id="btnCreateOffer" class="primary">Create Offer</button>
+                    <button id="btnGenerateAnswer" class="primary">Generate Answer</button>
+                    <button id="btnApplyRemote" class="secondary">Apply Remote</button>
+                    <button id="btnCopyLocal" class="secondary">Copy Local</button>
+                    <button id="btnReset" class="ghost">Reset</button>
+                </div>
+
+                <label class="field-label" for="localSDP">Local Description</label>
+                <textarea id="localSDP" class="io" rows="8" readonly
+                    placeholder="Will appear after creating an offer or generating an answer..."></textarea>
+
+                <label class="field-label" for="remoteSDP">Remote Description</label>
+                <textarea id="remoteSDP" class="io" rows="8"
+                    placeholder="Paste the other side's description here..."></textarea>
+            </div>
+        </section>
+
+        <section class="panel chat" aria-labelledby="chatTitle">
+            <h2 id="chatTitle">Chat</h2>
+            <div id="chatLog" class="chat-log" aria-live="polite" aria-relevant="additions"></div>
+            <form id="messageForm" class="composer" autocomplete="off">
+                <input id="messageInput" type="text" class="message-input" placeholder="Type a message..." disabled />
+                <button id="btnSend" type="submit" class="primary" disabled>Send</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p class="muted small">
+            This app uses WebRTC DataChannels with manual copy/paste signaling. No backend or account required. Your
+            messages travel directly peer-to-peer and are encrypted in transit.
+        </p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
